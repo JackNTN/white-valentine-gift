@@ -8,17 +8,6 @@ st.markdown(
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
     
-    /* 🌟 CODE THÊM BACKGROUND 🌟 */
-    .stApp {
-        /* Thay link ảnh nền của bạn vào trong dấu ngoặc kép bên dưới */
-        background-image: url("https://i.pinimg.com/736x/f0/5d/bc/f05dbc17ebfffb48cbc2583dd24495cb.jpg");
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        /* Làm mờ ảnh nền một chút để chữ nổi bật hơn (tùy chọn) */
-        background-blend-mode: overlay;
-        background-color: rgba(255, 255, 255, 0.4); 
-    }
 
     .title-text {
         font-family: 'Dancing Script', cursive !important;
