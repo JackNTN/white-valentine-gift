@@ -1,5 +1,8 @@
 import streamlit as st
 
+# Cấu hình trang (đặt ở đầu file)
+st.set_page_config(page_title="A gift for you", page_icon="🤍")
+
 # ==========================================
 # 1. BẢNG ĐIỀU KHIỂN GIAO DIỆN (CSS)
 # ==========================================
@@ -8,6 +11,12 @@ st.markdown(
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
     
+    /* Canh giữa nút bấm */
+    .stButton {
+        display: flex;
+        justify-content: center;
+        margin-top: 50px;
+    }
 
     .title-text {
         font-family: 'Dancing Script', cursive !important;
@@ -18,7 +27,6 @@ st.markdown(
         align-items: center !important;
         white-space: nowrap !important;
         gap: 10px;
-        /* Đổ bóng trắng để chữ nổi bật trên hình nền */
         text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.9);
     }
 
@@ -39,7 +47,6 @@ st.markdown(
         color: #333333 !important;
         text-align: center !important;
         line-height: 1.6 !important;
-        /* Tạo một lớp nền trắng mờ sau lưng đoạn văn để dễ đọc hơn */
         background-color: rgba(255, 255, 255, 0.6); 
         padding: 15px;
         border-radius: 15px;
@@ -50,16 +57,29 @@ st.markdown(
 )
 
 # ==========================================
-# 2. PHẦN NỘI DUNG THIỆP
+# 2. LOGIC ĐÓNG/MỞ THIỆP
 # ==========================================
 
-st.markdown('<div class="title-text">🤍 Happy White Valentine\'s Day! 🤍</div>', unsafe_allow_html=True)
+# Khởi tạo trạng thái thiệp (mặc định là chưa mở)
+if 'opened' not in st.session_state:
+    st.session_state.opened = False
 
-# 🌟 CODE THÊM BỨC ẢNH VÀO GIỮA THIỆP 🌟
-# Bạn hãy thay đường link ảnh của bạn vào đây:
-st.image("https://i.pinimg.com/736x/be/a6/49/bea6497972f69581ec5714e035be18aa.jpg", use_container_width=True)
+# Nếu thiệp chưa mở, chỉ hiện một cái nút (hoặc hình bao thư)
+if not st.session_state.opened:
+    st.markdown("<h2 style='text-align: center;'>I have a gift for you...</h2>", unsafe_allow_html=True)
+    # Bạn có thể thay đổi icon emoji ở đây cho sinh động
+    if st.button("Click to open 💌"):
+        st.session_state.opened = True
+        st.rerun()
 
-st.markdown('<div class="subheader-text">To my wonderful friend,</div>', unsafe_allow_html=True)
-st.markdown('<div class="body-text">Thank you for being an amazing friend! I hope your day is filled with sweet things!!</div>', unsafe_allow_html=True)
+# Nếu thiệp đã mở, hiện nội dung của bạn
+else:
+    st.markdown('<div class="title-text">🤍 Happy White Valentine\'s Day! 🤍</div>', unsafe_allow_html=True)
 
-st.balloons()
+    st.image("https://i.pinimg.com/736x/be/a6/49/bea6497972f69581ec5714e035be18aa.jpg", use_container_width=True)
+
+    st.markdown('<div class="subheader-text">To my wonderful friend,</div>', unsafe_allow_html=True)
+    st.markdown('<div class="body-text">Thank you for being an amazing friend! I hope your day is filled with sweet things!!</div>', unsafe_allow_html=True)
+
+    # Hiệu ứng bóng bay chỉ hiện khi vừa mở thiệp
+    st.balloons()
